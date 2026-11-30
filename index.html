@@ -5,9 +5,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css" />
     <link rel="stylesheet" href="css/style.css">
     <link rel="shortcut icon" href="/images/favicon.png" type="image/x-icon">
     <script src="https://unpkg.com/reicon/cdn/reicon.js"></script>
+    <script type="module" src="libs/alpinejs.min.js"></script>
     <title>Renta LUX - Оренда авто у Дніпрі</title>
 </head>
 
@@ -19,12 +21,12 @@
         <div class="container">
             <div class="wrapper">
                 <div class="header-group">
-                    <div class="logo">RentaLUX</div>
+                    <a href="#"  class="logo">Renta LUX</a>
                     <nav class="menu">
-                        <a href="#" class="link">Умови</a>
-                        <a href="#" class="link">Переваги</a>
-                        <a href="#" class="link">Відгуки</a>
-                        <a href="#" class="link">Контакти</a>
+                        <a href="#home" class="link link-active">Головна</a>
+                        <a href="#conditions" class="link">Умови</a>
+                        <a href="#why-us" class="link">Переваги</a>
+                        <a href="#reviews" class="link">Відгуки</a>
                     </nav>
                 </div>
                 <div class="header-tel">
@@ -54,7 +56,7 @@
                 </div>
             </div>
         </section>
-        <section class="advantages">
+        <section class="advantages" id="advantages">
             <div class="container">
                 <div class="advantages-wrapper">
                     <div class="advantages-card">
@@ -76,7 +78,7 @@
                 </div>
             </div>
         </section>
-        <section class="conditions">
+        <section class="conditions" id="conditions">
             <div class="container">
                 <h2 class="title-section title-conditions">Умови оренди</h2>
                 <p class="text-content">Ми цінуємо кожного клієнта та надаємо якісний сервіс каршерингу у
@@ -109,13 +111,14 @@
                         <div class="conditions-card">
                             <div class="conditions-number">04</div>
                             <div class="conditions-card-title">Паливна політика та чистота</div>
-                            <div class="conditions-desc">Автомобіль зазвичай видається з повним баком і чистим кузовом — повернути його потрібно в такому ж стані.</div>
+                            <div class="conditions-desc">Автомобіль зазвичай видається з повним баком і чистим кузовом —
+                                повернути його потрібно в такому ж стані.</div>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
-        <section class="why-us">
+        <section class="why-us" id="why-us">
             <div class="container">
                 <h3 class="title-section why-us-title">Чому обирають нас</h3>
                 <p class="why-us-desc">Renta LUX - це зручний спосіб залишатися мобільним без витрат на купівлю та
@@ -206,8 +209,167 @@
             </div>
             </div>
         </section>
+        <section class="reviews" id="reviews">
+            <div class="container">
+                <h3 class="title-section why-us-title">Відгуки</h3>
+                <p class="why-us-desc">Ми робимо поїздки містом простими та комфортними. Подивіться, що говорять про
+                    сервіс ті, хто вже оцінив свободу
+                    пересування без власного автомобіля.
+                </p>
+
+                <div class="slider">
+                    <div class="swiper">
+                        <div class="swiper-wrapper">
+
+                            <div class="swiper-slide">
+                                <div class="reviews-card">
+                                    <div class="reviews-card-icon"><re-icon icon="quote-up" weight="filled"></re-icon>
+                                    </div>
+                                    <p class="reviews-card-caontent">Брав авто на вихідні — все супер. Машина чиста,
+                                        заправлена, оформлення зайняло буквально 10 хвилин. Жодних прихованих
+                                        платежів, рекомендую!</p>
+                                    <div class="reviews-card-box">
+                                        <img src="/images/face-1.jpg" alt="" class="reviews-card-img">
+                                        <div class="">
+                                            <div class="reviews-card-name">Ігор</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide">
+                                <div class="reviews-card">
+                                    <div class="reviews-card-icon"><re-icon icon="quote-up" weight="filled"></re-icon>
+                                    </div>
+                                    <p class="reviews-card-caontent">Дуже задоволений сервісом! Менеджер швидко підібрав
+                                        авто під мій бюджет і подав машину вчасно прямо до вокзалу. Стан
+                                        ідеальний, поїздка пройшла без проблем</p>
+                                    <div class="reviews-card-box">
+                                        <img src="/images/face-3.jpg" alt="" class="reviews-card-img">
+                                        <div class="">
+                                            <div class="reviews-card-name">Андрій</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide">
+                                <div class="reviews-card">
+                                    <div class="reviews-card-icon"><re-icon icon="quote-up" weight="filled"></re-icon>
+                                    </div>
+                                    <p class="reviews-card-caontent">Брали кросовер для поїздки з сім'єю. Дуже виручили!
+                                        Авто надійне, економне, дитяче крісло надали безкоштовно. Дякуємо за
+                                        чудовий сервіс і приємні ціни.</p>
+                                    <div class="reviews-card-box">
+                                        <img src="/images/face-2.jpg" alt="" class="reviews-card-img">
+                                        <div class="">
+                                            <div class="reviews-card-name">Ольга</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="swiper-slide">
+                                <div class="reviews-card">
+                                    <div class="reviews-card-icon"><re-icon icon="quote-up" weight="filled"></re-icon>
+                                    </div>
+                                    <p class="reviews-card-caontent">Чудовий прокат! Адекватні ціни, привітний персонал
+                                        і великий вибір машин у гарному стані. Все чесно і прозоро.</p>
+                                    <div class="reviews-card-box">
+                                        <img src="/images/face-4.jpg" alt="" class="reviews-card-img">
+                                        <div class="">
+                                            <div class="reviews-card-name">Елена</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        <div class="swiper-slide">
+                            <div class="reviews-card">
+                                <div class="reviews-card-icon"><re-icon icon="quote-up" weight="filled"></re-icon>
+                                </div>
+                                <p class="reviews-card-caontent">Брав авто на вихідні — все супер. Машина чиста,
+                                    заправлена, оформлення зайняло буквально 10 хвилин. Жодних прихованих
+                                    платежів, рекомендую!</p>
+                                <div class="reviews-card-box">
+                                    <img src="/images/face-1.jpg" alt="" class="reviews-card-img">
+                                    <div class="">
+                                        <div class="reviews-card-name">Ігор</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="swiper-slide">
+                            <div class="reviews-card">
+                                <div class="reviews-card-icon"><re-icon icon="quote-up" weight="filled"></re-icon>
+                                </div>
+                                <p class="reviews-card-caontent">Дуже задоволений сервісом! Менеджер швидко підібрав
+                                    авто під мій бюджет і подав машину вчасно прямо до вокзалу. Стан
+                                    ідеальний, поїздка пройшла без проблем</p>
+                                <div class="reviews-card-box">
+                                    <img src="/images/face-3.jpg" alt="" class="reviews-card-img">
+                                    <div class="">
+                                        <div class="reviews-card-name">Андрій</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="swiper-slide">
+                            <div class="reviews-card">
+                                <div class="reviews-card-icon"><re-icon icon="quote-up" weight="filled"></re-icon>
+                                </div>
+                                <p class="reviews-card-caontent">Брали кросовер для поїздки з сім'єю. Дуже виручили!
+                                    Авто надійне, економне, дитяче крісло надали безкоштовно. Дякуємо за
+                                    чудовий сервіс і приємні ціни.</p>
+                                <div class="reviews-card-box">
+                                    <img src="/images/face-2.jpg" alt="" class="reviews-card-img">
+                                    <div class="">
+                                        <div class="reviews-card-name">Ольга</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="swiper-slide">
+                            <div class="reviews-card">
+                                <div class="reviews-card-icon"><re-icon icon="quote-up" weight="filled"></re-icon>
+                                </div>
+                                <p class="reviews-card-caontent">Чудовий прокат! Адекватні ціни, привітний персонал
+                                    і великий вибір машин у гарному стані. Все чесно і прозоро.</p>
+                                <div class="reviews-card-box">
+                                    <img src="/images/face-4.jpg" alt="" class="reviews-card-img">
+                                    <div class="">
+                                        <div class="reviews-card-name">Елена</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        </div>
+
+                        <div class="swiper-button-prev"></div>
+                        <div class="swiper-button-next"></div>
+
+                    </div>
+                </div>
+            </div>
+            </div>
+        </section>
     </main>
 
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-wrapper">
+                &copy; 2025 Renta LUX - Оренда авто у Дніпрі
+                <a href="#">До гори<re-icon icon="arrow-up"></re-icon></a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script type="module" src="js/main.js"></script>
 </body>
 
 </html>

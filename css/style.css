@@ -29,12 +29,15 @@ body {
 
 .scroll-line {
     position: fixed;
-    height: 4px;
-    background: var(--color-primary);
     top: 0;
     left: 0;
     width: 100%;
+    height: 3px;
+    background: var(--color-primary);
+    animation: goRight 2s linear;
     z-index: 9999;
+    transform-origin: 0 50%;
+    animation-timeline: scroll();
 }
 
 .title-section {
@@ -42,6 +45,9 @@ body {
     font-size: 30px;
     font-family: var(--font-title);
     display: inline-block;
+    animation: showTop 2s linear;
+    animation-timeline: view();
+    animation-range: entry 0% cover 40%;
 
     &::after {
         content: '';
@@ -91,7 +97,6 @@ body {
 .header {
     position: fixed;
     width: 100%;
-    padding: 15px 0;
     z-index: 8888;
     backdrop-filter: blur(10px);
     background: white;
@@ -127,10 +132,26 @@ body {
 
 .link {
 
+    position: relative;
     transition: .2s;
+    padding: 15px 0;
 
-    &:hover {
-        color: var(--color-primary);
+    &::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        height: 4px;
+        background: var(--color-primary);
+        opacity: 0;
+        visibility: hidden;
+        transition: .2s;
+    }
+
+    &.link-active::after {
+        opacity: 1;
+        visibility: visible;
     }
 }
 
@@ -314,4 +335,102 @@ body {
     color: var(--color-text);
     line-height: 1.5;
     font-size: 14px;
+}
+
+.swiper {
+    overflow: hidden;
+}
+
+.swiper-wrapper {
+    display: inline-flex;
+}
+
+.reviews {
+    background: #181B20;
+    padding: 100px 0;
+    color: white;
+}
+
+.slider {
+    margin-top: 50px;
+}
+
+.reviews-slider-box {
+    padding: 20px;
+}
+
+.reviews-card {
+    border-radius: var(--rounded-12px);
+    background: grey;
+    padding: 20px;
+}
+
+.reviews-card-icon {
+    font-size: 30px;
+}
+
+.reviews-card-caontent {
+    font-size: 14px;
+    min-height: 100px;
+}
+
+.reviews-card-box {
+    display: flex;
+    align-items: center;
+    column-gap: 20px;
+    margin-top: 20px;
+}
+
+.reviews-card-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.reviews-card-name {
+    font-weight: 700;
+}
+
+.reviews-card-job {
+    font-size: 14px;
+}
+
+.swiper-button-prev,
+.swiper-button-next {
+    color: var(--color-primary);
+}
+
+.footer {
+    padding: 15px 0;
+    font-size: 14px;
+    color: grey;
+}
+
+.footer-wrapper {
+    display: flex;
+    justify-content: space-between;
+}
+
+@keyframes goRight {
+    from {
+        transform: scaleX(0);
+    }
+
+    to {
+        transform: scaleX(1);
+    }
+}
+
+@keyframes showTop {
+    0% {
+        opacity: 0;
+        transform: translateY(-10px);
+        filter: blur(5px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
 }
