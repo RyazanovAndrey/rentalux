@@ -27,17 +27,8 @@ body {
     color: #0B0D10;
 }
 
-.scroll-line {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 3px;
-    background: var(--color-primary);
-    animation: goRight 2s linear;
-    z-index: 9999;
-    transform-origin: 0 50%;
-    animation-timeline: scroll();
+.hidden {
+    display: none;
 }
 
 .title-section {
@@ -45,9 +36,6 @@ body {
     font-size: 30px;
     font-family: var(--font-title);
     display: inline-block;
-    animation: showTop 2s linear;
-    animation-timeline: view();
-    animation-range: entry 0% cover 40%;
 
     &::after {
         content: '';
@@ -112,6 +100,12 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    @media(width < 768px) {
+        margin: 15px 0;
+    }
 }
 
 .header-group {
@@ -121,12 +115,16 @@ body {
 }
 
 .menu {
-    display: flex;
+    display: none;
     column-gap: 50px;
+
+    @media(width > 768px) {
+        display: flex;
+    }
 }
 
 .logo {
-    font-size: 20px;
+    font-size: clamp(1rem, 0.909rem + 0.455vw, 1.25rem);
     font-weight: 700;
 }
 
@@ -159,7 +157,20 @@ body {
     display: flex;
     align-items: center;
     column-gap: 10px;
-    font-weight: 700;
+
+    @media(width < 768px) {
+        display: none;
+    }
+}
+
+.mobile-menu {
+
+    display: block;
+
+    @media(width > 768px) {
+        display: none;
+    }
+
 }
 
 .btn-theme {
@@ -214,6 +225,7 @@ body {
     color: white;
     transition: .2s;
     font-weight: 600;
+    margin-bottom: 20px;
 
     &:hover {
         transform: translateY(-2px);
@@ -228,7 +240,16 @@ body {
 
 .advantages-wrapper {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(1, 1fr);
+    gap: 20px;
+
+    @media(width > 768px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media(width > 1024px) {
+        grid-template-columns: repeat(4, 1fr);
+    }
 }
 
 .advantages-card {
@@ -245,9 +266,17 @@ body {
 
 .conditions-wrapper {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(1, 1fr);
     gap: 20px;
     margin-top: 50px;
+
+    @media (width > 768px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (width > 1280px) {
+        grid-template-columns: repeat(4, 1fr);
+    }
 }
 
 .conditions-col:nth-child(1) *:not(:first-child) {
@@ -292,9 +321,10 @@ body {
 
 .why-us-wrapper {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
     gap: 20px;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     margin-top: 50px;
+
 }
 
 .why-us-card {
@@ -418,6 +448,20 @@ body {
 
     to {
         transform: scaleX(1);
+    }
+}
+
+@keyframes showRight {
+    0% {
+        opacity: 0;
+        transform: translateX(20px);
+        filter: blur(5px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+        filter: blur(0);
     }
 }
 
