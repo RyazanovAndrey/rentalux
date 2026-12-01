@@ -28,6 +28,14 @@ const swiper = new Swiper('.swiper', {
     },
 });
 
+var typed = new Typed('.home-title span', {
+    strings: ['швидко', 'зручно', 'без черг'],
+    typeSpeed: 100,
+    backSpeed: 100,
+    backDelay: 1000,
+    loop: true
+});
+
 const sections = document.querySelectorAll('section')
 
 window.addEventListener('scroll', activeLink)
