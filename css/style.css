@@ -157,6 +157,8 @@ body {
     display: flex;
     align-items: center;
     column-gap: 10px;
+    font-size: 14px;
+    font-weight: 700;
 
     @media(width < 768px) {
         display: none;
@@ -186,7 +188,7 @@ body {
     padding-top: 100px;
     background:
         linear-gradient(rgba(0, 0, 0, 0.6), black),
-        url('/images/bg-main-1.jpg');
+        url('../images/bg-main-1.jpg');
     color: white;
     background-size: cover;
 }
