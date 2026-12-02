@@ -446,7 +446,7 @@ body {
 .animation-top {
     animation: moveToTop linear both;
     animation-timeline: view();
-    animation-range: 20% 50%;
+    animation-range: 20% 40%;
 }
 
 @keyframes moveToTop {
